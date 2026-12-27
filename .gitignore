@@ -48,3 +48,6 @@ meter_reader.py
 # Local browser/security test artifacts
 .edge-*/
 *-debug.png
+
+# รายงานตรวจสอบภายใน (มีรายละเอียดช่องโหว่ — ห้ามขึ้น repo สาธารณะ)
+SYSTEM_AUDIT_REPORT.md
