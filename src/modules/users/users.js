@@ -3,6 +3,7 @@ import { esc, toast, jsArg } from '../../utils/dom.util.js';
 import { _sb } from '../../services/supabase.service.js';
 import { _dbVillages } from '../../services/db-mapper.service.js';
 import { currentUser, currentProfile, adoptSession } from '../../services/auth.service.js';
+import { requirePermission } from '../../services/access-control.service.js';
 
 const roleMap = {
   super_admin:   { label: 'Super Admin',       cls: 'pill-paid',    icon: 'ti-crown' },
@@ -83,6 +84,7 @@ function _renderUserTable() {
 }
 
 export function openAddUser() {
+  if (!requirePermission('users.manage', 'เฉพาะ Super Admin เท่านั้นที่เพิ่มผู้ใช้ได้')) return;
   _editUserId = null;
   document.getElementById('user-modal-title').textContent = 'เพิ่มผู้ใช้งานใหม่';
   document.getElementById('user-modal-icon').className    = 'ti ti-user-plus';
@@ -92,6 +94,7 @@ export function openAddUser() {
   document.getElementById('uform-role').value     = 'meter_reader';
   document.getElementById('uform-village').value  = '';
   document.getElementById('uform-active').checked = true;
+  window._toggleVillageField?.('meter_reader');
   // reset disabled state ที่อาจค้างมาจาก openEditUser (self)
   ['uform-role','uform-active'].forEach(id => {
     const el = document.getElementById(id);
@@ -102,6 +105,7 @@ export function openAddUser() {
 }
 
 export function openEditUser(uid) {
+  if (!requirePermission('users.manage', 'เฉพาะ Super Admin เท่านั้นที่แก้ไขผู้ใช้ได้')) return;
   const u = _allUsers.find(x => x.id === uid); if (!u) return;
   _editUserId = uid;
   const isMe = uid === currentUser?.id;
@@ -117,6 +121,7 @@ export function openEditUser(uid) {
   document.getElementById('uform-role').value     = u.role;
   document.getElementById('uform-village').value  = u.village_id || '';
   document.getElementById('uform-active').checked = u.is_active !== false;
+  window._toggleVillageField?.(u.role);
   // ป้องกัน admin เปลี่ยน role / ปิดใช้งาน ตัวเอง
   const roleEl   = document.getElementById('uform-role');
   const activeEl = document.getElementById('uform-active');
@@ -131,6 +136,7 @@ export function closeUserModal() {
 }
 
 export async function saveUser() {
+  if (!requirePermission('users.manage', 'เฉพาะ Super Admin เท่านั้นที่จัดการผู้ใช้ได้')) return;
   const fullName  = document.getElementById('uform-fullname').value.trim();
   const email     = document.getElementById('uform-email').value.trim();
   const password  = document.getElementById('uform-password')?.value || '';
@@ -198,6 +204,7 @@ export async function saveUser() {
 }
 
 export async function toggleUserActive(uid, newActive) {
+  if (!requirePermission('users.manage', 'เฉพาะ Super Admin เท่านั้นที่เปิดหรือปิดบัญชีได้')) return;
   const u = _allUsers.find(x => x.id === uid); if (!u) return;
   const { error } = await _sb.rpc('admin_update_user', { p_user_id: uid, p_full_name: u.full_name, p_username: u.username||'', p_phone: u.phone||'', p_role: u.role, p_village: u.village_id||null, p_active: newActive });
   if (error) { toast('อัปเดตสถานะล้มเหลว', 'error'); return; }

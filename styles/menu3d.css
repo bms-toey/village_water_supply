@@ -1,0 +1,65 @@
+/* menu3d.css - ไอคอน 3D ประจำเมนู + ภาพฉากบนหัวเพจ
+   ไฟล์ภาพ: icons/menu/<page>.webp (ไอคอน), images/menu/<page>.webp (ฉาก)
+   ชื่อ <page> ตรงกับ data-page / #page-<page>
+---------------------------------------------------- */
+
+/* ═══ ไอคอนในเมนู ═══ */
+.m3d img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.nav-item i.m3d { width: 28px; height: 28px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.nav-item { padding-top: 6px; padding-bottom: 6px; }
+.lx-cmd-ic.m3d { padding: 3px; }
+.bnav-more-item i.m3d { padding: 3px; }
+
+@media (min-width: 769px) {
+  .app.sidebar-collapsed .nav-item { padding: 6px 0; }
+  .app.sidebar-collapsed .nav-item i.m3d { width: 32px; height: 32px; }
+}
+@media (max-width: 768px) {
+  .bnav-item i.m3d { padding: 1px 6px; }
+}
+
+/* ═══ หัวเพจ: ไอคอน 3D ซ้าย + ภาพฉากจางเข้าพื้นน้ำเงิน ═══ */
+@media screen {
+  #page-dashboard   { --m3d-scene: url(../images/menu/dashboard.webp?v=2); }
+  #page-members     { --m3d-scene: url(../images/menu/members.webp?v=2);     --m3d-icon: url(../icons/menu/members.webp?v=2); }
+  #page-meter       { --m3d-scene: url(../images/menu/meter.webp?v=2);       --m3d-icon: url(../icons/menu/meter.webp?v=2); }
+  #page-maintenance { --m3d-scene: url(../images/menu/maintenance.webp?v=2); --m3d-icon: url(../icons/menu/maintenance.webp?v=2); }
+  #page-billing     { --m3d-scene: url(../images/menu/billing.webp?v=2);     --m3d-icon: url(../icons/menu/billing.webp?v=2); }
+  #page-payments    { --m3d-scene: url(../images/menu/payments.webp?v=2);    --m3d-icon: url(../icons/menu/payments.webp?v=2); }
+  #page-debtors     { --m3d-scene: url(../images/menu/debtors.webp?v=2);     --m3d-icon: url(../icons/menu/debtors.webp?v=2); }
+  #page-reports     { --m3d-scene: url(../images/menu/reports.webp?v=2);     --m3d-icon: url(../icons/menu/reports.webp?v=2); }
+  #page-map         { --m3d-scene: url(../images/menu/map.webp?v=2);         --m3d-icon: url(../icons/menu/map.webp?v=2); }
+  #page-settings    { --m3d-scene: url(../images/menu/settings.webp?v=2);    --m3d-icon: url(../icons/menu/settings.webp?v=2); }
+  #page-users       { --m3d-scene: url(../images/menu/users.webp?v=2);       --m3d-icon: url(../icons/menu/users.webp?v=2); }
+  #page-portal      { --m3d-scene: url(../images/menu/portal.webp?v=2);      --m3d-icon: url(../icons/menu/portal.webp?v=2); }
+
+  .page-hd { min-height: 76px; }
+  .page-hd > div:first-child { padding-left: 68px; min-height: 52px; display: flex; flex-direction: column; justify-content: center; }
+  .page-hd > div:first-child::after {
+    content: ''; position: absolute; left: 10px; top: 50%; width: 50px; height: 50px; transform: translateY(-50%);
+    background: var(--m3d-icon) center / contain no-repeat; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45));
+  }
+  /* ภาพเป็น flex item คั่นกลางระหว่างชื่อหน้ากับปุ่ม → ไม่มีทางอยู่หลังปุ่ม */
+  .page-hd > *, .dx-hd > * { order: 2; }
+  .page-hd > div:first-child, .dx-hd > div:first-child { order: 0; }
+  .page-hd::before, .dx-hd::before {
+    content: ''; order: 1; position: static; inset: auto; flex: 1 1 0; min-width: 0; width: auto; align-self: stretch;
+    pointer-events: none; background: var(--m3d-scene) center / cover no-repeat; opacity: .9;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  }
+  .page-hd::before { margin: -11px 0; }
+
+  /* ปุ่ม/ตัวเลือกโปร่งแสงวางทับภาพ → พื้นเข้มทึบให้อ่านออก */
+  .page-hd .btn-secondary, .page-hd .fselect,
+  .dx-hd .dx-btn:not(.dx-btn-gold), .dx-hd .dx-select, .dx-hd .dx-clock { background-color: rgba(9,24,66,.9); }
+  .page-hd .btn-danger { background-color: rgba(92,16,32,.92); }
+
+}
+@media screen and (max-width: 768px) {
+  .page-hd { min-height: 0; }
+  .page-hd > div:first-child { padding-left: 50px; min-height: 40px; }
+  .page-hd > div:first-child::after { left: 7px; width: 38px; height: 38px; }
+  /* จอแคบไม่มีช่องว่างพอ → ซ่อนภาพฉาก เหลือไอคอน */
+  .page-hd::before, .dx-hd::before { display: none; }
+}

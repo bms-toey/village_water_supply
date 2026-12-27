@@ -21,6 +21,7 @@ import { appState } from './state/app.state.js';
 
 // ─── Services ────────────────────────────────────────────────
 import { doSignIn, doSignOut, checkSession, registerRenderCallbacks, openChangePwdModal, closeChangePwdModal, doChangePassword } from './services/auth.service.js';
+import { roleDescriptions } from './services/access-control.service.js';
 import { initRealtime, manualRefresh } from './services/realtime.service.js';
 
 // ─── Navigation ───────────────────────────────────────────────
@@ -106,7 +107,7 @@ initRealtime(_renderCbs);
 // ─── goPage override — trigger renders on navigation ─────────
 const _origGoPage = goPage;
 const _goPageWithRender = (id) => {
-  _origGoPage(id);
+  if (!_origGoPage(id)) return false;
   if (id === 'billing')     { populateBillingFilters(); renderBilling(); }
   if (id === 'debtors')       renderDebtors();
   if (id === 'payments')      renderPayments();
@@ -123,6 +124,7 @@ const _goPageWithRender = (id) => {
   if (id === 'maintenance')   renderMaintenance();
   if (id === 'users')         renderUsers();
   if (id === 'settings')      renderSettings();
+  return true;
 };
 
 // ─── Event wiring ─────────────────────────────────────────────
@@ -198,6 +200,8 @@ function _toggleVillageField(role) {
   if (wrap) wrap.style.opacity = (role==='super_admin'||role==='finance') ? '.4' : '1';
   const sel = document.getElementById('uform-village');
   if (sel)  sel.disabled = (role==='super_admin'||role==='finance');
+  const help = document.getElementById('uform-role-help');
+  if (help) help.querySelector('span').textContent = roleDescriptions[role] || '';
 }
 
 // Escape key — close all modals

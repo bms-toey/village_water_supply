@@ -12,6 +12,7 @@ import { isBillLocked, canAdjustBill } from './periods.js';
 import { printBillDocument, paperOptions } from '../documents/documents.js';
 import { promptPaySvg } from '../../utils/promptpay.js';
 import { villageOptions } from '../../services/db-mapper.service.js';
+import { can, requirePermission } from '../../services/access-control.service.js';
 
 let _billSearch    = '';
 let _billPeriod    = '';
@@ -80,7 +81,7 @@ export function renderBilling(filterStatus) {
         ? `<button class="btn btn-primary btn-xs" aria-label="รับชำระบิล ${esc(b.id)}" onclick="openCashModalForBill(${jsArg(b.id)})"><i class="ti ti-cash"></i>รับชำระ</button>` : '';
       const alertBtn = b.status === 'overdue'
         ? `<button class="btn btn-secondary btn-xs bt-ic" aria-label="แจ้งเตือนลูกหนี้" title="แจ้งเตือน" onclick="notifyBillDebtor(${b.memberId})"><i class="ti ti-bell-exclamation" style="color:var(--red-700)"></i></button>` : '';
-      const cancelBtn = unpaid && !locked
+      const cancelBtn = unpaid && !locked && can('billing.manage')
         ? `<button class="btn btn-secondary btn-xs bt-ic" aria-label="ยกเลิกบิล ${esc(b.id)}" title="ยกเลิกบิล" onclick="cancelBill(${jsArg(b.id)})"><i class="ti ti-ban" style="color:var(--red-500)"></i></button>` : '';
 
       return `
@@ -158,6 +159,7 @@ export function populateBillingFilters() {
 }
 
 export async function autoBill() {
+  if (!requirePermission('billing.manage', 'บัญชีนี้ไม่มีสิทธิ์ออกบิลเอง')) return;
   const { bills, members } = appState;
   const period = currentPeriod();
 
@@ -197,6 +199,7 @@ export async function autoBill() {
 let _cancelBillId = null;
 
 export function cancelBill(billId) {
+  if (!requirePermission('billing.manage', 'บัญชีนี้ไม่มีสิทธิ์ยกเลิกบิล')) return;
   const b = appState.bills.find(x => x.id === billId);
   if (!b) return;
   if (b.status === 'paid') {
@@ -232,6 +235,7 @@ export function closeCancelBillModal() {
 let _cancelInProgress = false;
 
 export async function confirmCancelBill() {
+  if (!requirePermission('billing.manage', 'บัญชีนี้ไม่มีสิทธิ์ยกเลิกบิล')) return;
   if (_cancelInProgress) return;
 
   const reason = document.getElementById('cancel-bill-reason')?.value.trim();

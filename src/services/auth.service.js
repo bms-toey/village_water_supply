@@ -12,6 +12,7 @@ import { syncOverdueStatus } from '../utils/date.util.js';
 import { saveToStorage, clearOfflineCache } from './storage.service.js';
 import { toast, showConfirm } from '../utils/dom.util.js';
 import { roleLabels } from '../config/ui.config.js';
+import { applyRoleAccess, canAccessPage, setActiveRole } from './access-control.service.js';
 
 const REFRESH_BEFORE_SEC = 2 * 3600;
 const RETRY_SEC          = 5 * 60;
@@ -111,6 +112,7 @@ function _endSession() {
   clearSession();
   currentUser    = null;
   currentProfile = null;
+  setActiveRole(null);
   syncRealtimeAuth();
   window.dispatchEvent(new CustomEvent('aquaflow:session', { detail: { loggedIn: false } }));
 }
@@ -246,6 +248,7 @@ export async function _initApp() {
   let ok = false;
   try {
     loadCurrentProfile();
+    applyRoleAccess(currentProfile?.role);
     ok = await loadAllFromSupabase();
   } catch (e) {
     console.error('[initApp] unexpected error:', e);
@@ -268,11 +271,6 @@ export async function _initApp() {
 
   document.getElementById('auth-overlay').style.display = 'none';
 
-  const usersNav = document.getElementById('nav-users');
-  if (usersNav) usersNav.style.display = currentProfile?.role === 'super_admin' ? '' : 'none';
-  const usersBnav = document.getElementById('bnav-users');
-  if (usersBnav) usersBnav.style.display = currentProfile?.role === 'super_admin' ? '' : 'none';
-
   if (_renderCallbacks) {
     const r = _renderCallbacks;
     r.populateVillageDropdowns?.();
@@ -289,7 +287,11 @@ export async function _initApp() {
   window.dispatchEvent(new Event('aquaflow:data-ready'));
 
   const startPage = new URLSearchParams(window.location.search).get('page');
-  if (startPage && window.goPage) window.goPage(startPage);
+  if (startPage && canAccessPage(startPage) && window.goPage) window.goPage(startPage);
+  else {
+    const activePage = document.querySelector('.page.active')?.id?.replace('page-', '');
+    if (!canAccessPage(activePage) && window.goPage) window.goPage('dashboard');
+  }
 }
 
 // ─── Check Session — ตอนเปิดแอป ตรวจ token กับ server ─────────

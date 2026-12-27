@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png"/>
 <meta name="description" content="ระบบบริหารจัดการประปาหมู่บ้านครบวงจร"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@500;600;700&family=Anuphan:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" integrity="sha384-rynabiTO5kT9TjYgv0j5x+lUgMx1ggMIozOlHFB+W7PksUEFHoMQ5chOlsTJfb62" crossorigin="anonymous"/>
 <link rel="stylesheet" href="styles/variables.css"/>
 <link rel="stylesheet" href="styles/base.css"/>
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="styles/responsive.css"/>
 <link rel="stylesheet" href="styles/theme.css"/>
 <link rel="stylesheet" href="styles/dashboard.css"/>
-<link rel="stylesheet" href="styles/login.css"/>
+<link rel="stylesheet" href="styles/login.css?v=3"/>
 <link rel="stylesheet" href="styles/luxe.css"/>
 <link rel="stylesheet" href="styles/select-picker.css"/>
 <link rel="stylesheet" href="styles/mobile.css"/>
@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="styles/payments.css"/>
 <link rel="stylesheet" href="styles/billing.css"/>
 <link rel="stylesheet" href="styles/mobile-polish.css"/>
+<link rel="stylesheet" href="styles/menu3d.css?v=2"/>
 <link rel="stylesheet" href="styles/print.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css" integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous"/>
@@ -61,23 +62,23 @@
   </div>
   <div class="nav-section">
     <div class="nav-label">ภาพรวม</div>
-    <div class="nav-item active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+    <div class="nav-item active" data-page="dashboard"><i class="m3d"><img src="icons/menu/dashboard.webp?v=2" alt="" width="28" height="28"/></i> Dashboard</div>
     <div class="nav-label">จัดการข้อมูล</div>
-    <div class="nav-item" data-page="members"><i class="ti ti-users"></i> สมาชิก</div>
-    <div class="nav-item" data-page="meter"><i class="ti ti-gauge"></i> จดมิเตอร์</div>
-    <div class="nav-item" data-page="maintenance"><i class="ti ti-tool"></i> ซ่อมบำรุง<span class="nav-badge" id="mnt-badge"></span></div>
+    <div class="nav-item" data-page="members"><i class="m3d"><img src="icons/menu/members.webp?v=2" alt="" width="28" height="28"/></i> สมาชิก</div>
+    <div class="nav-item" data-page="meter"><i class="m3d"><img src="icons/menu/meter.webp?v=2" alt="" width="28" height="28"/></i> จดมิเตอร์</div>
+    <div class="nav-item" data-page="maintenance"><i class="m3d"><img src="icons/menu/maintenance.webp?v=2" alt="" width="28" height="28"/></i> ซ่อมบำรุง<span class="nav-badge" id="mnt-badge"></span></div>
     <div class="nav-label">การเงิน</div>
-    <div class="nav-item" data-page="billing"><i class="ti ti-receipt-2"></i> ระบบออกบิล<span class="nav-badge" id="billing-badge"></span></div>
-    <div class="nav-item" data-page="payments"><i class="ti ti-credit-card"></i> รับชำระเงิน</div>
-    <div class="nav-item" data-page="debtors"><i class="ti ti-alert-triangle"></i> ลูกหนี้<span class="nav-badge" id="debtors-badge"></span></div>
+    <div class="nav-item" data-page="billing"><i class="m3d"><img src="icons/menu/billing.webp?v=2" alt="" width="28" height="28"/></i> ระบบออกบิล<span class="nav-badge" id="billing-badge"></span></div>
+    <div class="nav-item" data-page="payments"><i class="m3d"><img src="icons/menu/payments.webp?v=2" alt="" width="28" height="28"/></i> รับชำระเงิน</div>
+    <div class="nav-item" data-page="debtors"><i class="m3d"><img src="icons/menu/debtors.webp?v=2" alt="" width="28" height="28"/></i> ลูกหนี้<span class="nav-badge" id="debtors-badge"></span></div>
     <div class="nav-label">วิเคราะห์</div>
-    <div class="nav-item" data-page="reports"><i class="ti ti-chart-bar"></i> รายงาน</div>
-    <div class="nav-item" data-page="map"><i class="ti ti-map-2"></i> แผนที่</div>
+    <div class="nav-item" data-page="reports"><i class="m3d"><img src="icons/menu/reports.webp?v=2" alt="" width="28" height="28"/></i> รายงาน</div>
+    <div class="nav-item" data-page="map"><i class="m3d"><img src="icons/menu/map.webp?v=2" alt="" width="28" height="28"/></i> แผนที่</div>
     <div class="nav-label">ระบบ</div>
-    <div class="nav-item" data-page="settings"><i class="ti ti-settings-2"></i> ตั้งค่าระบบ</div>
-    <div class="nav-item" data-page="users" id="nav-users" style="display:none"><i class="ti ti-users-group"></i> จัดการผู้ใช้</div>
+    <div class="nav-item" data-page="settings"><i class="m3d"><img src="icons/menu/settings.webp?v=2" alt="" width="28" height="28"/></i> ตั้งค่าระบบ</div>
+    <div class="nav-item" data-page="users" id="nav-users" style="display:none"><i class="m3d"><img src="icons/menu/users.webp?v=2" alt="" width="28" height="28"/></i> จัดการผู้ใช้</div>
     <div class="nav-label">บริการ</div>
-    <div class="nav-item" data-page="portal"><i class="ti ti-user-search"></i> ตรวจสอบบิล</div>
+    <div class="nav-item" data-page="portal"><i class="m3d"><img src="icons/menu/portal.webp?v=2" alt="" width="28" height="28"/></i> ตรวจสอบบิล</div>
   </div>
   <div class="sidebar-footer">
     <div class="user-row">
@@ -279,7 +280,7 @@
           <div class="page-sub">จัดการฐานข้อมูลผู้ใช้น้ำ ใน 4 หมู่บ้าน</div>
         </div>
         <div class="page-hd-actions">
-          <button class="btn btn-primary" onclick="openAddMember()" title="เพิ่มสมาชิกใหม่" aria-label="เพิ่มสมาชิกใหม่"><i class="ti ti-user-plus"></i>เพิ่มสมาชิกใหม่</button>
+          <button class="btn btn-primary" data-permission="member.create" onclick="openAddMember()" title="เพิ่มสมาชิกใหม่" aria-label="เพิ่มสมาชิกใหม่"><i class="ti ti-user-plus"></i>เพิ่มสมาชิกใหม่</button>
         </div>
       </div>
       <div class="kpi-grid">
@@ -292,7 +293,7 @@
         <input class="fsearch" type="text" placeholder="ค้นหาชื่อ หรือ เลขมิเตอร์..."/>
         <select class="fselect"><option>หมู่บ้านทั้งหมด</option></select>
         <select class="fselect"><option>สถานะทั้งหมด</option><option>ปกติ</option><option>ค้างชำระ</option><option>ปิดมิเตอร์</option></select>
-        <button class="btn btn-secondary btn-sm" onclick="exportMembersCSV()"><i class="ti ti-download"></i>Export CSV</button>
+        <button class="btn btn-secondary btn-sm" data-permission="report.export" onclick="exportMembersCSV()"><i class="ti ti-download"></i>Export CSV</button>
       </div>
       <div class="card fill-grow" style="padding:0">
         <div id="members-card-list" style="display:flex;flex-direction:column;gap:6px;padding:10px 10px 4px"></div>
@@ -434,7 +435,7 @@
         <div><div class="page-title">ระบบออกบิลค่าน้ำ</div><div class="page-sub">จัดการการเรียกเก็บค่าน้ำรายเดือนและสถานะการชำระ</div></div>
         <div class="page-hd-actions">
           <button class="btn btn-secondary" onclick="openBatchPrint()" title="พิมพ์ใบแจ้งหลายใบ" aria-label="พิมพ์ใบแจ้งหลายใบ"><i class="ti ti-printer"></i>พิมพ์ใบแจ้งหลายใบ</button>
-          <button class="btn btn-secondary" onclick="openBillingPeriods()" title="งวดบิล / ปิดงวด" aria-label="งวดบิล / ปิดงวด"><i class="ti ti-calendar-stats"></i>งวดบิล / ปิดงวด</button>
+          <button class="btn btn-secondary" data-permission="billing.manage" onclick="openBillingPeriods()" title="งวดบิล / ปิดงวด" aria-label="งวดบิล / ปิดงวด"><i class="ti ti-calendar-stats"></i>งวดบิล / ปิดงวด</button>
         </div>
       </div>
       <!-- สรุปตัวเลข: แถวเดียว คลิกเพื่อกรองสถานะ — ตัวเลขตามรอบบิลที่เลือก (ไม่เลือก = ทุกรอบ) -->
@@ -567,8 +568,8 @@
         <div><div class="page-title">ระบบลูกหนี้ค้างชำระ</div><div class="page-sub">ติดตามและดำเนินการกับสมาชิกที่ค้างชำระ</div></div>
         <div class="page-hd-actions">
           <button class="btn btn-secondary" onclick="openNoticePrint()" title="พิมพ์หนังสือแจ้ง" aria-label="พิมพ์หนังสือแจ้ง"><i class="ti ti-mail"></i>พิมพ์หนังสือแจ้ง</button>
-          <button class="btn btn-secondary" onclick="notifyAllDebtors()" title="ส่งแจ้งเตือน LINE" aria-label="ส่งแจ้งเตือน LINE"><i class="ti ti-brand-line"></i>ส่งแจ้งเตือน LINE</button>
-          <button class="btn btn-danger" onclick="suspendAllOverdue3Months()" title="ตัดน้ำชั่วคราว" aria-label="ตัดน้ำชั่วคราว"><i class="ti ti-droplet-off"></i>ตัดน้ำชั่วคราว</button>
+          <button class="btn btn-secondary" data-permission="debtor.manage" onclick="notifyAllDebtors()" title="ส่งแจ้งเตือน LINE" aria-label="ส่งแจ้งเตือน LINE"><i class="ti ti-brand-line"></i>ส่งแจ้งเตือน LINE</button>
+          <button class="btn btn-danger" data-permission="debtor.manage" onclick="suspendAllOverdue3Months()" title="ตัดน้ำชั่วคราว" aria-label="ตัดน้ำชั่วคราว"><i class="ti ti-droplet-off"></i>ตัดน้ำชั่วคราว</button>
           <button class="btn btn-secondary" onclick="goPage('reports')" title="Export รายงาน" aria-label="Export รายงาน"><i class="ti ti-download"></i>Export รายงาน</button>
         </div>
       </div>
@@ -598,7 +599,7 @@
       <div class="page-hd">
         <div><div class="page-title">รายงานและการวิเคราะห์</div><div class="page-sub">สถิติ ข้อมูลเชิงลึก และรายงานการเงินทั้งหมด</div></div>
         <div class="page-hd-actions">
-          <button class="btn btn-secondary" onclick="exportCurrentReport()" title="Export CSV" aria-label="Export CSV"><i class="ti ti-table-export"></i>Export CSV</button>
+          <button class="btn btn-secondary" data-permission="report.export" onclick="exportCurrentReport()" title="Export CSV" aria-label="Export CSV"><i class="ti ti-table-export"></i>Export CSV</button>
           <button class="btn btn-primary"   onclick="window.print()" title="พิมพ์" aria-label="พิมพ์"><i class="ti ti-printer"></i>พิมพ์</button>
         </div>
       </div>
@@ -621,7 +622,7 @@
         <div class="rpt-card"            data-report="billing"    onclick="switchReport('billing')"><div class="rpt-icon" style="background:var(--gray-100);color:var(--gray-700)"><i class="ti ti-receipt-2"></i></div><div class="rpt-name">รายงานบิลรวม</div><div class="rpt-desc">สถานะบิลและการชำระ</div></div>
       </div>
       <div class="card fill-grow">
-        <div class="card-hd"><div class="card-title"><i class="ti ti-table" style="color:var(--blue-500)"></i>พรีวิวข้อมูล: รายรับรายเดือน</div><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" onclick="exportCurrentReport()"><i class="ti ti-file-type-csv"></i>CSV</button></div></div>
+        <div class="card-hd"><div class="card-title"><i class="ti ti-table" style="color:var(--blue-500)"></i>พรีวิวข้อมูล: รายรับรายเดือน</div><div style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" data-permission="report.export" onclick="exportCurrentReport()"><i class="ti ti-file-type-csv"></i>CSV</button></div></div>
         <div class="tbl-wrap">
           <table>
             <thead><tr><th>วันที่</th><th>เลขมิเตอร์</th><th>ชื่อ-นามสกุล</th><th style="text-align:right">จำนวน (m³)</th><th style="text-align:right">จำนวนเงิน</th><th>สถานะ</th></tr></thead>
@@ -814,16 +815,16 @@
   <!-- ══════════ BOTTOM NAVIGATION (Mobile only) ══════════ -->
   <nav class="bottom-nav" id="bottom-nav" aria-label="เมนูหลัก">
     <div class="bnav-item" data-page="dashboard" onclick="(window.goPage||goPage)('dashboard')">
-      <i class="ti ti-layout-dashboard"></i><span>หน้าหลัก</span>
+      <i class="m3d"><img src="icons/menu/dashboard.webp?v=2" alt="" width="28" height="28"/></i><span>หน้าหลัก</span>
     </div>
     <div class="bnav-item" data-page="meter" onclick="(window.goPage||goPage)('meter')">
-      <i class="ti ti-gauge"></i><span>มิเตอร์</span>
+      <i class="m3d"><img src="icons/menu/meter.webp?v=2" alt="" width="28" height="28"/></i><span>มิเตอร์</span>
     </div>
     <div class="bnav-item" data-page="billing" onclick="(window.goPage||goPage)('billing')">
-      <i class="ti ti-receipt-2"></i><span>บิล</span>
+      <i class="m3d"><img src="icons/menu/billing.webp?v=2" alt="" width="28" height="28"/></i><span>บิล</span>
     </div>
     <div class="bnav-item" data-page="members" onclick="(window.goPage||goPage)('members')">
-      <i class="ti ti-users"></i><span>สมาชิก</span>
+      <i class="m3d"><img src="icons/menu/members.webp?v=2" alt="" width="28" height="28"/></i><span>สมาชิก</span>
     </div>
     <div class="bnav-item bnav-more-btn" onclick="window._toggleBnavMore()">
       <i class="ti ti-dots"></i><span>เพิ่มเติม</span>
@@ -846,28 +847,28 @@
       </div>
       <div class="bnav-more-grid">
         <div class="bnav-more-item" data-page="payments"    onclick="(window.goPage||goPage)('payments');window._closeBnavMore()">
-          <i class="ti ti-credit-card"></i><span>รับชำระ</span>
+          <i class="m3d"><img src="icons/menu/payments.webp?v=2" alt="" width="28" height="28"/></i><span>รับชำระ</span>
         </div>
         <div class="bnav-more-item" data-page="debtors"     onclick="(window.goPage||goPage)('debtors');window._closeBnavMore()">
-          <i class="ti ti-alert-triangle"></i><span>ลูกหนี้</span>
+          <i class="m3d"><img src="icons/menu/debtors.webp?v=2" alt="" width="28" height="28"/></i><span>ลูกหนี้</span>
         </div>
         <div class="bnav-more-item" data-page="reports"     onclick="(window.goPage||goPage)('reports');window._closeBnavMore()">
-          <i class="ti ti-chart-bar"></i><span>รายงาน</span>
+          <i class="m3d"><img src="icons/menu/reports.webp?v=2" alt="" width="28" height="28"/></i><span>รายงาน</span>
         </div>
         <div class="bnav-more-item" data-page="map"         onclick="(window.goPage||goPage)('map');window._closeBnavMore()">
-          <i class="ti ti-map-2"></i><span>แผนที่</span>
+          <i class="m3d"><img src="icons/menu/map.webp?v=2" alt="" width="28" height="28"/></i><span>แผนที่</span>
         </div>
         <div class="bnav-more-item" data-page="maintenance" onclick="(window.goPage||goPage)('maintenance');window._closeBnavMore()">
-          <i class="ti ti-tool"></i><span>ซ่อมบำรุง</span>
+          <i class="m3d"><img src="icons/menu/maintenance.webp?v=2" alt="" width="28" height="28"/></i><span>ซ่อมบำรุง</span>
         </div>
         <div class="bnav-more-item" data-page="settings"    onclick="(window.goPage||goPage)('settings');window._closeBnavMore()">
-          <i class="ti ti-settings-2"></i><span>ตั้งค่า</span>
+          <i class="m3d"><img src="icons/menu/settings.webp?v=2" alt="" width="28" height="28"/></i><span>ตั้งค่า</span>
         </div>
         <div class="bnav-more-item" data-page="portal"      onclick="(window.goPage||goPage)('portal');window._closeBnavMore()">
-          <i class="ti ti-user-search"></i><span>ตรวจสอบบิล</span>
+          <i class="m3d"><img src="icons/menu/portal.webp?v=2" alt="" width="28" height="28"/></i><span>ตรวจสอบบิล</span>
         </div>
         <div class="bnav-more-item" data-page="users" id="bnav-users" style="display:none" onclick="(window.goPage||goPage)('users');window._closeBnavMore()">
-          <i class="ti ti-users-group"></i><span>จัดการผู้ใช้</span>
+          <i class="m3d"><img src="icons/menu/users.webp?v=2" alt="" width="28" height="28"/></i><span>จัดการผู้ใช้</span>
         </div>
       </div>
       <button class="btn btn-secondary bnav-more-close" style="width:100%;margin-top:8px" onclick="window._closeBnavMore()">ปิด</button>
@@ -1012,6 +1013,7 @@
           </select>
         </div>
       </div>
+      <div id="uform-role-help" class="info-box" style="margin-top:-6px"><i class="ti ti-shield-check"></i><span>จดมิเตอร์ รับชำระ และแก้ไขเฉพาะพิกัดหรือข้อมูลมิเตอร์</span></div>
       <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--gray-50);border-radius:var(--radius-md)">
         <input type="checkbox" id="uform-active" checked style="width:16px;height:16px;accent-color:var(--blue-700)"/>
         <label for="uform-active" style="font-size:13px;font-weight:600;cursor:pointer">เปิดใช้งานบัญชีนี้</label>
@@ -1472,156 +1474,63 @@
 <!-- ══════════ AUTH OVERLAY (LOGIN) ══════════ -->
 <div id="auth-overlay" style="display:none">
 
-  <!-- Background: aurora + perspective grid + rising bubbles + waves -->
-  <div class="lo-bg" aria-hidden="true">
-    <div class="lo-aurora lo-aurora-1"></div>
-    <div class="lo-aurora lo-aurora-2"></div>
-    <div class="lo-aurora lo-aurora-3"></div>
-    <div class="lo-grid"></div>
-    <div class="lo-rings">
-      <div class="lo-ring lo-ring-1"><span></span></div>
-      <div class="lo-ring lo-ring-2"><span></span></div>
-      <div class="lo-ring lo-ring-3"></div>
+  <div class="lo-scene">
+    <picture>
+      <source media="(max-width: 640px)" srcset="images/login/liquid-sm.webp"/>
+      <img src="images/login/liquid.webp" alt="" width="1920" height="1200"/>
+    </picture>
+    <div class="lo-verse">
+      <p class="lo-verse-title"><span>น้ำสะอาด</span> <span>ถึงทุกบ้าน</span></p>
+      <p class="lo-verse-sub">ระบบบริหารจัดการประปาหมู่บ้าน</p>
     </div>
-    <div class="lo-bubbles">
-      <span style="--x:6%;--s:10px;--d:14s;--delay:0s"></span>
-      <span style="--x:14%;--s:18px;--d:18s;--delay:-6s"></span>
-      <span style="--x:23%;--s:8px;--d:12s;--delay:-3s"></span>
-      <span style="--x:35%;--s:14px;--d:20s;--delay:-11s"></span>
-      <span style="--x:46%;--s:6px;--d:11s;--delay:-2s"></span>
-      <span style="--x:57%;--s:22px;--d:22s;--delay:-8s"></span>
-      <span style="--x:66%;--s:9px;--d:15s;--delay:-13s"></span>
-      <span style="--x:75%;--s:16px;--d:19s;--delay:-4s"></span>
-      <span style="--x:84%;--s:7px;--d:13s;--delay:-9s"></span>
-      <span style="--x:93%;--s:12px;--d:17s;--delay:-1s"></span>
-    </div>
-    <svg class="lo-wave lo-wave-back" viewBox="0 0 2880 180" preserveAspectRatio="none">
-      <path d="M0,80 C240,160 480,0 720,80 C960,160 1200,0 1440,80 C1680,160 1920,0 2160,80 C2400,160 2640,0 2880,80 L2880,180 L0,180 Z"/>
-    </svg>
-    <svg class="lo-wave lo-wave-front" viewBox="0 0 2880 180" preserveAspectRatio="none">
-      <path d="M0,110 C360,40 720,40 1080,110 C1260,145 1350,130 1440,110 C1800,40 2160,40 2520,110 C2700,145 2790,130 2880,110 L2880,180 L0,180 Z"/>
-    </svg>
   </div>
 
-  <div class="lo-wrap">
+  <main class="lo-panel">
+    <div class="lo-brand">
+      <img src="images/login/logo.webp" alt="" width="96" height="70"/>
+      <span>AquaFlow Pro</span>
+    </div>
 
-    <!-- ── LEFT: Hero ── -->
-    <section class="lo-hero">
+    <div class="lo-main">
+      <h1 class="lo-greet" id="lo-greet">สวัสดี</h1>
+      <p class="lo-date" id="lo-date">&nbsp;</p>
 
-      <div class="lo-status">
-        <span class="lo-status-dot"></span>
-        <span>ระบบพร้อมใช้งาน</span>
-        <span class="lo-status-sep"></span>
-        <span id="lo-date">—</span>
+      <div class="lo-field">
+        <label class="lo-label" for="login-identifier">อีเมล เบอร์โทร หรือชื่อผู้ใช้</label>
+        <input class="lo-input" id="login-identifier" type="text"
+          autocomplete="username" autocapitalize="off" spellcheck="false"
+          onkeydown="if(event.key==='Enter')document.getElementById('login-password').focus()"/>
       </div>
 
-      <h1 class="lo-hero-title">
-        <span class="lo-kicker">SMART VILLAGE WATER PLATFORM</span>
-        Aqua<span class="lo-grad">Flow</span> Pro
-      </h1>
-      <p class="lo-hero-sub">
-        ระบบบริหารจัดการประปาหมู่บ้านครบวงจร — จดมิเตอร์ ออกบิล
-        รับชำระ และติดตามทุกอย่างได้ในที่เดียว ทั้งบนคอมพิวเตอร์และมือถือ
-      </p>
-
-      <div class="lo-bento">
-        <div class="lo-tile">
-          <div class="lo-tile-icon"><i class="ti ti-gauge"></i></div>
-          <div class="lo-tile-title">จดมิเตอร์หน้างาน</div>
-          <div class="lo-tile-desc">บันทึกเลขมิเตอร์จากมือถือ ใช้งานได้แม้สัญญาณไม่ดี</div>
-        </div>
-        <div class="lo-tile">
-          <div class="lo-tile-icon"><i class="ti ti-receipt-2"></i></div>
-          <div class="lo-tile-title">ออกบิลอัตโนมัติ</div>
-          <div class="lo-tile-desc">คำนวณค่าน้ำตามอัตราขั้นบันได พร้อมค่าปรับล่าช้า</div>
-        </div>
-        <div class="lo-tile">
-          <div class="lo-tile-icon"><i class="ti ti-wallet"></i></div>
-          <div class="lo-tile-title">รับชำระเรียลไทม์</div>
-          <div class="lo-tile-desc">ยอดชำระและค้างจ่ายอัปเดตทันทีทุกเครื่อง</div>
-        </div>
-        <div class="lo-tile">
-          <div class="lo-tile-icon"><i class="ti ti-map-2"></i></div>
-          <div class="lo-tile-title">แผนที่ &amp; รายงาน</div>
-          <div class="lo-tile-desc">ดูตำแหน่งผู้ใช้น้ำ และสรุปผลประจำเดือน</div>
-        </div>
+      <div class="lo-field">
+        <label class="lo-label" for="login-password">รหัสผ่าน</label>
+        <input class="lo-input lo-input-pwd" id="login-password" type="password"
+          autocomplete="current-password"
+          onkeydown="if(event.key==='Enter')doSignIn()"/>
+        <button class="lo-eye-btn" type="button" onclick="loTogglePwd(this)"
+          aria-label="แสดงรหัสผ่าน" aria-pressed="false"><i class="ti ti-eye"></i></button>
+      </div>
+      <div class="lo-caps" id="lo-caps" hidden>
+        <i class="ti ti-arrow-big-up-line"></i> Caps Lock เปิดอยู่
       </div>
 
-    </section>
-
-    <!-- ── RIGHT: Login card ── -->
-    <section class="lo-panel">
-      <div class="lo-card">
-
-        <div class="lo-head">
-          <div class="lo-logo"><i class="ti ti-droplet"></i></div>
-          <div class="lo-greet"><i class="ti ti-sun" id="lo-greet-icon"></i><span id="lo-greet">สวัสดี</span></div>
-          <div class="lo-app-name">AquaFlow Pro</div>
-          <div class="lo-app-tagline">เข้าสู่ระบบเพื่อเริ่มทำงาน</div>
-        </div>
-
-        <div class="lo-form">
-
-          <!-- Username / Email / Phone -->
-          <div class="lo-field">
-            <i class="ti ti-user lo-field-icon"></i>
-            <input class="lo-input" id="login-identifier" type="text"
-              placeholder=" "
-              autocomplete="username" autocapitalize="off" spellcheck="false"
-              onkeydown="if(event.key==='Enter')document.getElementById('login-password').focus()"/>
-            <label class="lo-label" for="login-identifier">อีเมล / เบอร์โทร / ชื่อผู้ใช้</label>
-          </div>
-
-          <!-- Password -->
-          <div class="lo-field">
-            <i class="ti ti-lock lo-field-icon"></i>
-            <input class="lo-input lo-input-pwd" id="login-password" type="password"
-              placeholder=" "
-              autocomplete="current-password"
-              onkeydown="if(event.key==='Enter')doSignIn()"/>
-            <label class="lo-label" for="login-password">รหัสผ่าน</label>
-            <button class="lo-eye-btn" type="button"
-              onclick="loTogglePwd(this)" tabindex="-1" title="แสดง/ซ่อนรหัสผ่าน">
-              <i class="ti ti-eye"></i>
-            </button>
-          </div>
-          <div class="lo-caps" id="lo-caps" hidden>
-            <i class="ti ti-arrow-big-up-line"></i> Caps Lock เปิดอยู่
-          </div>
-
-          <!-- Remember / Forgot -->
-          <div class="lo-row">
-            <label class="lo-remember">
-              <input type="checkbox" id="login-remember"/>
-              <span>จดจำการเข้าสู่ระบบ (เครื่องส่วนตัวเท่านั้น)</span>
-            </label>
-            <a href="#" class="lo-forgot" onclick="loToggleForgot();return false">ลืมรหัสผ่าน?</a>
-          </div>
-          <div class="lo-forgot-note" id="lo-forgot-note" hidden>
-            <i class="ti ti-info-circle"></i>
-            <span>กรุณาติดต่อผู้ดูแลระบบ (Super Admin) เพื่อตั้งรหัสผ่านใหม่ให้</span>
-          </div>
-
-          <!-- Error message (managed by auth.service.js) -->
-          <div id="login-error" style="display:none"></div>
-
-          <!-- Login button (innerHTML managed by auth.service.js) -->
-          <button id="login-btn" onclick="doSignIn()">
-            <i class="ti ti-login"></i> เข้าสู่ระบบ
-          </button>
-
-        </div>
-
-        <div class="lo-secure-note">
-          <i class="ti ti-shield-lock"></i>
-          ข้อมูลของคุณได้รับการป้องกันด้วยการเชื่อมต่อแบบเข้ารหัส
-        </div>
-        <div class="lo-footer-text">AquaFlow Pro · © 2026</div>
-
+      <div class="lo-row">
+        <label class="lo-remember">
+          <input type="checkbox" id="login-remember"/>
+          <span>จดจำการเข้าสู่ระบบ<small>เฉพาะเครื่องส่วนตัว</small></span>
+        </label>
+        <button class="lo-forgot" type="button" onclick="loToggleForgot(this)"
+          aria-expanded="false" aria-controls="lo-forgot-note">ลืมรหัสผ่าน</button>
       </div>
-    </section>
+      <p class="lo-forgot-note" id="lo-forgot-note" hidden>กรุณาติดต่อผู้ดูแลระบบ (Super Admin) เพื่อตั้งรหัสผ่านใหม่</p>
 
-  </div>
+      <!-- ข้อความและ display จัดการโดย auth.service.js -->
+      <div id="login-error" role="alert" style="display:none"></div>
+      <button id="login-btn" type="button" onclick="doSignIn()">เข้าสู่ระบบ</button>
+    </div>
+
+    <p class="lo-foot">เชื่อมต่อแบบเข้ารหัส<br/>© 2026 AquaFlow Pro</p>
+  </main>
 
 </div>
 <!-- end #auth-overlay -->
@@ -1756,19 +1665,16 @@
 <script>
 function loTogglePwd(btn) {
   var inp  = document.getElementById('login-password');
-  var icon = btn.querySelector('i');
-  if (inp.type === 'password') {
-    inp.type = 'text';
-    icon.className = 'ti ti-eye-off';
-  } else {
-    inp.type = 'password';
-    icon.className = 'ti ti-eye';
-  }
+  var show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.querySelector('i').className = show ? 'ti ti-eye-off' : 'ti ti-eye';
+  btn.setAttribute('aria-pressed', show);
 }
 
-function loToggleForgot() {
+function loToggleForgot(btn) {
   var note = document.getElementById('lo-forgot-note');
   note.hidden = !note.hidden;
+  btn.setAttribute('aria-expanded', !note.hidden);
 }
 
 // Caps Lock warning on password field
@@ -1788,13 +1694,12 @@ function loToggleForgot() {
     var overlay = document.getElementById('auth-overlay');
     if (!overlay || overlay.style.display === 'none') return;
     var now = new Date(), h = now.getHours();
-    var g = h < 5  ? ['สวัสดียามดึก', 'ti-moon-stars']
-          : h < 12 ? ['สวัสดีตอนเช้า', 'ti-sunrise']
-          : h < 17 ? ['สวัสดีตอนบ่าย', 'ti-sun']
-          : h < 19 ? ['สวัสดีตอนเย็น', 'ti-sunset-2']
-          :          ['สวัสดีตอนค่ำ', 'ti-moon'];
-    document.getElementById('lo-greet').textContent = g[0];
-    document.getElementById('lo-greet-icon').className = 'ti ' + g[1];
+    var g = h < 5  ? 'สวัสดียามดึก'
+          : h < 12 ? 'สวัสดีตอนเช้า'
+          : h < 17 ? 'สวัสดีตอนบ่าย'
+          : h < 19 ? 'สวัสดีตอนเย็น'
+          :          'สวัสดีตอนค่ำ';
+    document.getElementById('lo-greet').textContent = g;
     document.getElementById('lo-date').textContent = now.toLocaleDateString('th-TH', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });

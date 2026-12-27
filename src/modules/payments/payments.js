@@ -11,6 +11,7 @@ import { promptPaySvg } from '../../utils/promptpay.js';
 import { openModal, closeModal, busyButton } from '../../components/modal/modal.js';
 import { printPaymentReceipt } from '../documents/documents.js';
 import { sendOverdueReminders } from '../notify/notify.js';
+import { can, requirePermission } from '../../services/access-control.service.js';
 
 const payStatusMap = {
   approved:  { cls: 'pill-paid',    label: 'อนุมัติแล้ว' },
@@ -90,12 +91,12 @@ function _payRow(p, m) {
   const slipBtn = p.slipPath
     ? `<button class="btn btn-secondary btn-xs" onclick="viewPaymentSlip(${jsArg(p.id)})" title="ดูสลิป"><i class="ti ti-photo"></i></button>` : '';
   let actionBtns;
-  if (p.status === 'pending') {
+  if (p.status === 'pending' && can('payment.review')) {
     actionBtns = `${slipBtn}<button class="btn btn-primary btn-xs" onclick="approvePayment(${jsArg(p.id)})"><i class="ti ti-check"></i>อนุมัติ</button>
        <button class="btn btn-danger btn-xs" onclick="rejectPayment(${jsArg(p.id)})" title="ปฏิเสธ"><i class="ti ti-x"></i></button>`;
   } else if (p.status === 'approved') {
     actionBtns = `${slipBtn}<button class="btn btn-secondary btn-xs" onclick="printReceiptByPayment(${jsArg(p.id)})" title="พิมพ์ใบเสร็จ${p.printCount ? ' (พิมพ์แล้ว ' + p.printCount + ' ครั้ง)' : ''}"><i class="ti ti-printer"></i></button>
-       <button class="btn btn-xs pay-btn-void" onclick="cancelPayment(${jsArg(p.id)})" title="ยกเลิกใบเสร็จ"><i class="ti ti-ban"></i></button>`;
+       ${can('payment.review') ? `<button class="btn btn-xs pay-btn-void" onclick="cancelPayment(${jsArg(p.id)})" title="ยกเลิกใบเสร็จ"><i class="ti ti-ban"></i></button>` : ''}`;
   } else if (p.status === 'cancelled' && p.receiptNo) {
     actionBtns = `${slipBtn}<button class="btn btn-secondary btn-xs" onclick="printReceiptByPayment(${jsArg(p.id)})" title="พิมพ์ใบเสร็จที่ยกเลิก"><i class="ti ti-printer"></i></button>`;
   } else {
@@ -227,6 +228,7 @@ export function renderPayments() {
 const _busy = new Set();   // payment id / bill id ที่กำลังบันทึก — กันกดซ้ำ
 
 export async function approvePayment(pid) {
+  if (!requirePermission('payment.review', 'เฉพาะการเงินหรือผู้ดูแลระบบเท่านั้นที่อนุมัติรายการได้')) return;
   const { payments, bills } = appState;
   const p = payments.find(x => x.id === pid); if (!p) return;
   if (_busy.has(pid)) return;
@@ -247,6 +249,7 @@ export async function approvePayment(pid) {
 }
 
 export function rejectPayment(pid) {
+  if (!requirePermission('payment.review', 'เฉพาะการเงินหรือผู้ดูแลระบบเท่านั้นที่ปฏิเสธรายการได้')) return;
   const p = appState.payments.find(x => x.id === pid); if (!p) return;
   p.status = 'rejected';
   sbUpdatePayment(pid, { status: 'rejected' });
@@ -582,7 +585,7 @@ export async function viewPaymentSlip(pid) {
     body: `<img src="${esc(url)}" alt="สลิปการโอน" style="width:100%;border-radius:var(--radius-md)"/>
       ${p.txRef ? `<div style="margin-top:8px;font-size:13px">เลขอ้างอิง <span class="mono">${esc(p.txRef)}</span></div>` : ''}
       <div style="font-size:13px">ยอด ฿${Number(p.amount).toLocaleString()} · ${esc(p.paidAt)}</div>`,
-    footer: p.status === 'pending'
+    footer: p.status === 'pending' && can('payment.review')
       ? `<button class="btn btn-danger" data-close onclick="rejectPayment(${jsArg(p.id)})">ปฏิเสธ</button>
          <button class="btn btn-primary" data-close onclick="approvePayment(${jsArg(p.id)})"><i class="ti ti-check"></i>อนุมัติ</button>`
       : '<button class="btn btn-secondary" data-close>ปิด</button>',
@@ -621,6 +624,7 @@ export function notifyBillDebtor(memberId) {
 }
 
 export function cancelPayment(pid) {
+  if (!requirePermission('payment.review', 'เฉพาะการเงินหรือผู้ดูแลระบบเท่านั้นที่ยกเลิกใบเสร็จได้')) return;
   const { payments, bills } = appState;
   const p = payments.find(x => x.id === pid);
   if (!p) return;

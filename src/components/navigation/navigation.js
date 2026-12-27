@@ -2,6 +2,9 @@
 // Page routing for the SPA: goPage, setTab, and mobile sidebar toggle.
 // ──────────────────────────────────────────────────────────────
 
+import { canAccessPage } from '../../services/access-control.service.js';
+import { toast } from '../../utils/dom.util.js';
+
 const _pageLabels = {
   dashboard:   'Dashboard',
   members:     'สมาชิก',
@@ -18,6 +21,10 @@ const _pageLabels = {
 };
 
 export function goPage(id) {
+  if (!canAccessPage(id)) {
+    toast('บัญชีนี้ไม่มีสิทธิ์เข้าถึงเมนูดังกล่าว', 'error');
+    return false;
+  }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const pg = document.getElementById('page-' + id);
   if (pg) {
@@ -38,6 +45,7 @@ export function goPage(id) {
 
   // Close mobile sidebar when navigating
   closeMobileSidebar();
+  return true;
 }
 
 export function setTab(el) {

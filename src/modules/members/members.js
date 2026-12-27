@@ -8,6 +8,7 @@ import { buildSelectOptions, _populateMemberFormDropdowns } from '../settings/se
 import { sbSaveMember, sbInsertMember, sbDeleteMember, sbRevealNationalId } from '../../services/data-loader.service.js';
 import { saveToStorage } from '../../services/storage.service.js';
 import { currentUser, hasRole } from '../../services/auth.service.js';
+import { can, requirePermission } from '../../services/access-control.service.js';
 import { _vName } from '../../services/db-mapper.service.js';
 
 // ─── Filter State ─────────────────────────────────────────────
@@ -81,7 +82,7 @@ export function renderMembers() {
           ${actionBtn}
           <button class="btn-icon" data-mid="${m.id}" data-act="meter"  title="จดมิเตอร์"><i class="ti ti-gauge"></i></button>
           <button class="btn-icon" data-mid="${m.id}" data-act="edit"   title="แก้ไข"><i class="ti ti-edit"></i></button>
-          <button class="btn-icon" data-mid="${m.id}" data-act="delete" title="ลบ" style="color:var(--red-700);border-color:var(--red-100)"><i class="ti ti-trash"></i></button>
+          ${can('member.delete') ? `<button class="btn-icon" data-mid="${m.id}" data-act="delete" title="ลบ" style="color:var(--red-700);border-color:var(--red-100)"><i class="ti ti-trash"></i></button>` : ''}
         </div>
       </div>`;
     }).join('');
@@ -109,6 +110,8 @@ function _resetModalTabs() {
 
 // ─── Add Member ───────────────────────────────────────────────
 export function openAddMember() {
+  if (!requirePermission('member.create', 'บัญชีนี้ไม่มีสิทธิ์เพิ่มสมาชิก')) return;
+  _setMemberFormAccess(false);
   document.getElementById('modal-member-id').value = '';
   document.getElementById('modal-title-text').textContent = 'เพิ่มสมาชิกใหม่';
   document.getElementById('modal-icon').className = 'ti ti-user-plus';
@@ -127,11 +130,12 @@ export function openAddMember() {
   document.getElementById('f-meterexpire').value  = toLocalDate(exp);
   _resetModalTabs();
   document.getElementById('member-modal').style.display = 'flex';
-  setTimeout(() => document.getElementById('f-firstname').focus(), 80);
+  setTimeout(() => document.getElementById(can('member.edit.full') ? 'f-firstname' : 'f-meter')?.focus(), 80);
 }
 
 // ─── Edit Member ──────────────────────────────────────────────
 export function openEditMember(id) {
+  if (!can('member.edit.full') && !requirePermission('member.edit.meter', 'บัญชีนี้ไม่มีสิทธิ์แก้ไขข้อมูลสมาชิก')) return;
   const m = appState.members.find(x => x.id === id); if (!m) return;
   document.getElementById('modal-member-id').value        = m.id;
   document.getElementById('modal-title-text').textContent = 'แก้ไขข้อมูลสมาชิก';
@@ -155,9 +159,27 @@ export function openEditMember(id) {
   document.getElementById('f-meterinstall').value         = m.meterInstallDate || '';
   document.getElementById('f-meterexpire').value          = m.meterExpireDate  || '';
   document.getElementById('f-status').value               = m.status;
+  _setMemberFormAccess(true);
   _resetModalTabs();
   document.getElementById('member-modal').style.display = 'flex';
-  setTimeout(() => document.getElementById('f-firstname').focus(), 80);
+  setTimeout(() => document.getElementById(can('member.edit.full') ? 'f-firstname' : 'f-meter')?.focus(), 80);
+}
+
+// meter_reader แก้ได้เฉพาะพิกัดและข้อมูลมิเตอร์ตาม role guard ที่ฐานข้อมูล
+function _setMemberFormAccess(isEdit) {
+  const limited = isEdit && !can('member.edit.full');
+  const protectedIds = [
+    'f-firstname','f-lastname','f-nationalid','f-houseno','f-village','f-membertype',
+    'f-household','f-regdate','f-phone','f-lineid','f-email','f-status',
+  ];
+  protectedIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.disabled = limited;
+    el.title = limited ? 'Role นี้แก้ไขได้เฉพาะพิกัดและข้อมูลมิเตอร์' : '';
+  });
+  const title = document.getElementById('modal-title-text');
+  if (limited && title) title.textContent = 'แก้ไขพิกัดและข้อมูลมิเตอร์';
 }
 
 export function closeMemberModal() {
@@ -217,6 +239,15 @@ export async function saveMember() {
     // ── Edit existing member ─────────────────────────────────
     const m = appState.members.find(x => x.id === editIdInt);
     if (!m) return;
+    if (!can('member.edit.full')) {
+      Object.assign(data, {
+        firstName: m.firstName, lastName: m.lastName, houseNo: m.houseNo,
+        villageId: m.villageId, village: m.village, memberType: m.memberType,
+        householdCount: m.householdCount, registrationDate: m.registrationDate,
+        phone: m.phone, lineId: m.lineId, email: m.email, status: m.status,
+      });
+      delete data.nationalIdInput;
+    }
     const before = { ...m };
     Object.assign(m, data);
     const ok = await sbSaveMember(m);
@@ -227,6 +258,7 @@ export async function saveMember() {
     closeMemberModal(); renderMembers(); saveToStorage();
   } else {
     // ── Insert new member ────────────────────────────────────
+    if (!requirePermission('member.create', 'บัญชีนี้ไม่มีสิทธิ์เพิ่มสมาชิก')) return;
     if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin .8s linear infinite"></i> บันทึก...'; }
     const tempId    = appState.nextMemberId++;
     const newMember = { id: tempId, lastRead: 0, lastReadDate: '', ...data };
@@ -272,7 +304,7 @@ function _setNationalIdField(m) {
     hint.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--gray-500)';
     inp.insertAdjacentElement('afterend', hint);
   }
-  hint.innerHTML = `<span><i class="ti ti-lock"></i> เก็บแบบเข้ารหัส เห็นได้แค่ 4 ตัวท้าย</span>${m?.nationalIdLast4 ? `
+  hint.innerHTML = `<span><i class="ti ti-lock"></i> เก็บแบบเข้ารหัส เห็นได้แค่ 4 ตัวท้าย</span>${m?.nationalIdLast4 && can('member.edit.full') ? `
     ${hasRole('super_admin', 'village_admin') ? '<button type="button" class="btn btn-secondary btn-xs" data-nid="reveal">ดูเลขเต็ม</button>' : ''}
     <button type="button" class="btn btn-secondary btn-xs" data-nid="clear">ลบเลขบัตร</button>` : ''}`;
   hint.onclick = async (e) => {
@@ -328,6 +360,7 @@ export function gotoMeterFromQV() { const m = appState.members.find(x => x.id ==
 
 // ─── Delete ───────────────────────────────────────────────────
 export function confirmDeleteMember(id) {
+  if (!requirePermission('member.delete', 'เฉพาะผู้ดูแลระบบเท่านั้นที่ลบสมาชิกได้')) return;
   const m = appState.members.find(x => x.id === id); if (!m) return;
   appState.pendingDeleteId = id;
   document.getElementById('confirm-msg').textContent = `ต้องการลบ "${m.firstName} ${m.lastName}" (${m.meter}) ออกจากระบบหรือไม่?`;
@@ -335,6 +368,7 @@ export function confirmDeleteMember(id) {
 }
 export function closeConfirm() { appState.pendingDeleteId = null; document.getElementById('confirm-modal').style.display = 'none'; }
 export function doDeleteMember() {
+  if (!requirePermission('member.delete', 'เฉพาะผู้ดูแลระบบเท่านั้นที่ลบสมาชิกได้')) return;
   if (appState.pendingDeleteId === null) return;
   const m = appState.members.find(x => x.id === appState.pendingDeleteId);
   sbDeleteMember(appState.pendingDeleteId);
